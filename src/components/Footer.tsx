@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { Github, Layers3 } from "lucide-react";
+import { Github, Layers } from "lucide-react";
 
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-slate-950 py-9">
       <div className="container-shell flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <Link href="/" className="flex items-center gap-3" aria-label="Aura Soluções - início">
-          <span className="brand-mark"><Layers3 size={18} /></span>
+          <span className="brand-mark"><Layers size={18} /></span>
           <span className="font-semibold text-white">Aura Soluções</span>
         </Link>
         <p className="text-sm text-slate-500">Tecnologia com propósito. Soluções que evoluem.</p>

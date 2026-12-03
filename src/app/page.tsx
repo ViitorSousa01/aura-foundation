@@ -5,7 +5,7 @@ import {
   CheckCircle2,
   Code2,
   Database,
-  LockKeyhole,
+  Lock,
   Network,
   ShieldCheck,
   Sparkles,
@@ -107,7 +107,7 @@ export default function HomePage() {
                     <p className="mt-1 text-xs text-slate-400">Experiências digitais</p>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                    <LockKeyhole className="text-violet-300" size={20} />
+                    <Lock className="text-violet-300" size={20} />
                     <p className="mt-3 text-sm font-medium text-white">Proteção</p>
                     <p className="mt-1 text-xs text-slate-400">Segurança por padrão</p>
                   </div>

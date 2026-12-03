@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Layers3 } from "lucide-react";
+import { ArrowUpRight, Layers } from "lucide-react";
 
 const navigation = [
   { href: "#servicos", label: "Soluções" },
@@ -12,7 +12,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container-shell flex min-h-[76px] items-center justify-between gap-6">
         <Link href="/" aria-label="Aura Soluções - página inicial" className="flex items-center gap-3">
-          <span className="brand-mark"><Layers3 size={21} strokeWidth={2.2} /></span>
+          <span className="brand-mark"><Layers size={21} strokeWidth={2.2} /></span>
           <span className="text-lg font-semibold tracking-tight text-white">aura<span className="text-cyan-300">.</span></span>
         </Link>
         <nav aria-label="Navegação principal" className="flex items-center gap-5 sm:gap-8">
