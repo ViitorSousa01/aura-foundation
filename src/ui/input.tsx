@@ -1,29 +1,27 @@
-// src/components/ui/Input.tsx
+import type { ChangeEvent, InputHTMLAttributes } from "react";
 
-import React, { ChangeEvent } from 'react';
-
-interface InputProps {
+interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange"> {
   value: string;
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  placeholder?: string;
+  onChange: (event: ChangeEvent<HTMLInputElement>) => void;
   className?: string;
-  type?: string;
 }
 
-export const Input: React.FC<InputProps> = ({
+export function Input({
   value,
   onChange,
-  placeholder = 'Digite aqui...',
-  className = '',
-  type = 'text',
-}) => {
+  placeholder = "Digite aqui...",
+  className = "",
+  type = "text",
+  ...props
+}: InputProps) {
   return (
     <input
+      {...props}
       type={type}
       value={value}
       onChange={onChange}
       placeholder={placeholder}
-      className={`p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 ${className}`}
+      className={\`w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-60 \${className}\`}
     />
   );
-};
+}

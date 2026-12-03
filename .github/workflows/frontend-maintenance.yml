@@ -1,37 +1,56 @@
-name: Frontend Maintenance
+name: Project quality checks
 
 on:
   push:
     branches:
       - main
+      - rebuild/aura-platform
   pull_request:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
-  maintenance:
+  frontend:
+    name: Frontend checks
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 18
-
-      - name: Install Dependencies
-        run: npm install
-
-      - name: Run Lint
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Lint
         run: npm run lint
+      - name: Type check
+        run: npm run type-check
+      - name: Production build
+        run: npm run build
 
-      - name: Run Prettier
-        run: npm run prettier
-
-      - name: Run Tests
-        run: npm test
-
-      - name: Generate Lighthouse Report
-        run: npx lighthouse http://localhost:3000 --output=json --output-path=./lighthouse-report.json
+  backend:
+    name: Backend checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run tests
+        run: pytest -q
