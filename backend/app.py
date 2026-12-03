@@ -1,10 +1,28 @@
+import os
+
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 from routes import assistant, auth
 
 app = FastAPI(
     title="Aura Soluções API",
     description="API da plataforma Aura Soluções.",
-    version="0.2.0",
+    version="0.3.0",
+)
+
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
+    if origin.strip()
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 app.include_router(auth.router, prefix="/auth", tags=["Autenticação"])
