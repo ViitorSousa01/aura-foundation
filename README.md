@@ -13,7 +13,7 @@ A autenticação e o assistente de IA permanecem desabilitados até que sejam co
 
 ## Estrutura principal
 
-\`\`\`text
+~~~text
 .
 ├── backend/
 │   ├── routes/
@@ -29,7 +29,7 @@ A autenticação e o assistente de IA permanecem desabilitados até que sejam co
 ├── .github/workflows/
 ├── package.json
 └── README.md
-\`\`\`
+~~~
 
 ## Requisitos
 
@@ -41,55 +41,57 @@ A autenticação e o assistente de IA permanecem desabilitados até que sejam co
 
 Na raiz do repositório:
 
-\`\`\`bash
+~~~bash
 npm install
 npm run dev
-\`\`\`
+~~~
 
-A aplicação ficará disponível em \`http://localhost:3000\`.
+A aplicação ficará disponível em http://localhost:3000.
 
 Comandos de qualidade:
 
-\`\`\`bash
+~~~bash
 npm run lint
 npm run type-check
 npm run build
-\`\`\`
+~~~
 
 ## Executar o backend
 
-\`\`\`bash
+~~~bash
 cd backend
 python -m venv .venv
-\`\`\`
+~~~
 
 Ative o ambiente virtual e instale as dependências:
 
 **Linux/macOS**
-\`\`\`bash
+
+~~~bash
 source .venv/bin/activate
 pip install -r requirements.txt
-\`\`\`
+~~~
 
 **Windows PowerShell**
-\`\`\`powershell
-.venv\\Scripts\\Activate.ps1
+
+~~~powershell
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-\`\`\`
+~~~
 
 Inicie a API:
 
-\`\`\`bash
+~~~bash
 uvicorn app:app --reload
-\`\`\`
+~~~
 
-A API ficará disponível em \`http://localhost:8000\`. A documentação interativa fica em \`/docs\` e o endpoint de saúde em \`/health\`.
+A API ficará disponível em http://localhost:8000. A documentação interativa fica em /docs e o endpoint de saúde em /health.
 
-Execute os testes dentro de \`backend/\`:
+Execute os testes dentro de backend/:
 
-\`\`\`bash
+~~~bash
 pytest -q
-\`\`\`
+~~~
 
 ## Configurações pendentes antes de produção
 
@@ -102,4 +104,4 @@ pytest -q
 
 ## Desenvolvimento
 
-As alterações estruturais estão sendo preparadas na branch \`rebuild/aura-platform\`. A branch \`main\` permanece separada até a revisão e validação das mudanças.
+As alterações estruturais estão sendo preparadas na branch rebuild/aura-platform. A branch main permanece separada até a revisão e validação das mudanças.
