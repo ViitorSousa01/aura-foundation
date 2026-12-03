@@ -16,6 +16,7 @@ A autenticação e o assistente de IA permanecem desabilitados até que sejam co
 ~~~text
 .
 ├── backend/
+│   ├── models/
 │   ├── routes/
 │   ├── service/
 │   ├── test/
@@ -33,9 +34,25 @@ A autenticação e o assistente de IA permanecem desabilitados até que sejam co
 
 ## Requisitos
 
-- Node.js 20 ou superior.
+- Node.js 22 ou superior.
 - npm.
 - Python 3.12 ou superior para o backend.
+
+## Configuração local
+
+Copie o arquivo de exemplo para o arquivo local de ambiente:
+
+**Linux/macOS**
+~~~bash
+cp .env.example .env
+~~~
+
+**Windows PowerShell**
+~~~powershell
+Copy-Item .env.example .env
+~~~
+
+Ajuste NEXT_PUBLIC_API_URL e CORS_ORIGINS conforme os endereços usados no seu ambiente. Não coloque senhas, tokens ou outras credenciais nesse arquivo de exemplo.
 
 ## Executar o frontend
 
@@ -66,14 +83,12 @@ python -m venv .venv
 Ative o ambiente virtual e instale as dependências:
 
 **Linux/macOS**
-
 ~~~bash
 source .venv/bin/activate
 pip install -r requirements.txt
 ~~~
 
 **Windows PowerShell**
-
 ~~~powershell
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -90,7 +105,7 @@ A API ficará disponível em http://localhost:8000. A documentação interativa 
 Execute os testes dentro de backend/:
 
 ~~~bash
-pytest -q
+python -m pytest -q
 ~~~
 
 ## Configurações pendentes antes de produção
