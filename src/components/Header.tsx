@@ -1,39 +1,31 @@
-import React from 'react';
-import Link from 'next/link';
-import { Button } from '../ui/button'; // Corrigido a importação do Button
+import Link from "next/link";
+import { ArrowUpRight, Layers3 } from "lucide-react";
 
-const Header: React.FC = () => {
+const navigation = [
+  { href: "#servicos", label: "Soluções" },
+  { href: "#sobre", label: "Sobre" },
+  { href: "#contato", label: "Contato" },
+];
+
+export default function Header() {
   return (
-    <header className="bg-primary text-white py-4">
-      <div className="container mx-auto px-4 flex justify-between items-center">
-        <Link href="/" className="text-2xl font-bold text-gray-800 mr-8">
-          Aura Soluções
+    <header className="site-header">
+      <div className="container-shell flex min-h-[76px] items-center justify-between gap-6">
+        <Link href="/" aria-label="Aura Soluções - página inicial" className="flex items-center gap-3">
+          <span className="brand-mark"><Layers3 size={21} strokeWidth={2.2} /></span>
+          <span className="text-lg font-semibold tracking-tight text-white">aura<span className="text-cyan-300">.</span></span>
         </Link>
-        <nav>
-          <ul className="flex space-x-6">
-            <li>
-              <Link href="/sobre" className="hover:underline text-gray-600">
-                Quem Somos
-              </Link>
-            </li>
-            <li>
-              <Link href="/servicos" className="hover:underline text-gray-600">
-                Serviços
-              </Link>
-            </li>
-            <li>
-              <Link href="/contato" className="hover:underline text-gray-600">
-                Contato
-              </Link>
-            </li>
-          </ul>
+        <nav aria-label="Navegação principal" className="flex items-center gap-5 sm:gap-8">
+          {navigation.map((item) => (
+            <Link key={item.href} href={item.href} className="text-sm font-medium text-slate-300 transition hover:text-white">
+              {item.label}
+            </Link>
+          ))}
+          <Link href="https://github.com/ViitorSousa01/aura-foundation" target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white transition hover:border-cyan-300/50 hover:bg-white/5 sm:inline-flex">
+            Projeto <ArrowUpRight size={15} />
+          </Link>
         </nav>
-        <div className="ml-auto">
-          <Button variant="outline">Blog</Button>
-        </div>
       </div>
     </header>
   );
-};
-
-export default Header;
+}

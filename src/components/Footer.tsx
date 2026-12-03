@@ -1,52 +1,21 @@
-import Link from 'next/link';
-import { Facebook, Twitter, Linkedin } from 'lucide-react';
+import Link from "next/link";
+import { Github, Layers3 } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="w-full py-8 bg-gray-900 text-white">
-      <div className="container mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <h3 className="text-lg font-bold mb-4">Contato</h3>
-            <p>Telefone: (11) 1234-5678</p>
-            <p>E-mail: contato@aurasolucoes.com</p>
-            <p>Endereço: Rua Joaõ robalo, 215 - São Paulo, SP</p>
-          </div>
-          <div>
-            <h3 className="text-lg font-bold mb-4">Links Rápidos</h3>
-            <ul>
-              <li>
-                <Link href="/privacidade">Política de Privacidade</Link>
-              </li>
-              <li>
-                <Link href="/termos">Termos de Serviço</Link>
-              </li>
-              <li>
-                <Link href="/blog">Github</Link>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-lg font-bold mb-4">Redes Sociais</h3>
-            <div className="flex space-x-4">
-              <Link href="#" aria-label="Facebook">
-                <Facebook />
-              </Link>
-              <Link href="#" aria-label="Twitter">
-                <Twitter />
-              </Link>
-              <Link href="https://www.linkedin.com/in/vitor-manuel-84a848165/" aria-label="LinkedIn">
-                <Linkedin />
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="mt-8 text-center">
-          <p>
-            &copy; {new Date().getFullYear()} Aura Soluções - Todos os direitos
-            reservados.
-          </p>
-        </div>
+    <footer className="border-t border-white/10 bg-slate-950 py-9">
+      <div className="container-shell flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <Link href="/" className="flex items-center gap-3" aria-label="Aura Soluções - início">
+          <span className="brand-mark"><Layers3 size={18} /></span>
+          <span className="font-semibold text-white">Aura Soluções</span>
+        </Link>
+        <p className="text-sm text-slate-500">Tecnologia com propósito. Soluções que evoluem.</p>
+        <Link href="https://github.com/ViitorSousa01/aura-foundation" target="_blank" rel="noreferrer" aria-label="Repositório Aura Soluções no GitHub" className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-cyan-300">
+          <Github size={17} /> Código no GitHub
+        </Link>
+      </div>
+      <div className="container-shell mt-7 border-t border-white/5 pt-6 text-xs text-slate-600">
+        © {new Date().getFullYear()} Aura Soluções. Todos os direitos reservados.
       </div>
     </footer>
   );

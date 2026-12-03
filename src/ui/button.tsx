@@ -1,68 +1,58 @@
-import React from 'react';
+import Link from "next/link";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-interface ButtonProps {
-  children: React.ReactNode; // Conteúdo exibido no botão
-  size?: 'sm' | 'md' | 'lg'; // Tamanhos opcionais do botão
-  variant?: 'primary' | 'secondary' | 'outline'; // Estilos de variantes
-  onClick?: () => void; // Função executada no clique
-  disabled?: boolean; // Desabilitar botão
-  className?: string; // Classes CSS adicionais
-  href?: string; // Link para o botão (usado para navegação interna/externa)
+type ButtonVariant = "primary" | "secondary" | "outline";
+type ButtonSize = "sm" | "md" | "lg";
+
+interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> {
+  children: ReactNode;
+  size?: ButtonSize;
+  variant?: ButtonVariant;
+  className?: string;
+  href?: string;
 }
 
-const Button: React.FC<ButtonProps> = ({
+const variants: Record<ButtonVariant, string> = {
+  primary: "bg-cyan-300 text-slate-950 hover:bg-cyan-200 focus-visible:ring-cyan-300",
+  secondary: "bg-white/10 text-white hover:bg-white/15 focus-visible:ring-white/50",
+  outline: "border border-cyan-200/50 text-cyan-100 hover:bg-cyan-200/10 focus-visible:ring-cyan-300",
+};
+
+const sizes: Record<ButtonSize, string> = {
+  sm: "px-4 py-2 text-sm",
+  md: "px-5 py-3 text-sm",
+  lg: "px-7 py-4 text-base",
+};
+
+export function Button({
   children,
-  size = 'md',
-  variant = 'primary',
-  onClick,
-  disabled = false,
-  className = '',
+  size = "md",
+  variant = "primary",
+  className = "",
   href,
-}) => {
-  // Estilos base do botão
-  const baseStyles =
-    'font-bold rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 transition';
-
-  // Estilos de variantes
-  const variantStyles = {
-    primary: 'bg-blue-500 text-white hover:bg-blue-600 focus:ring-blue-500',
-    secondary: 'bg-gray-500 text-white hover:bg-gray-600 focus:ring-gray-500',
-    outline: 'bg-transparent border-2 border-blue-500 text-blue-500 hover:bg-blue-100 focus:ring-blue-500',
-  };
-
-  // Estilos de tamanhos
-  const sizeStyles = {
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-6 py-3 text-base',
-    lg: 'px-8 py-4 text-lg',
-  };
-
-  // Combinação final de estilos
-  const styles = `
-    ${baseStyles} 
-    ${variantStyles[variant]} 
-    ${sizeStyles[size]} 
-    ${disabled ? 'opacity-50 cursor-not-allowed' : ''} 
-    ${className}
-  `.trim();
+  disabled = false,
+  type = "button",
+  ...props
+}: ButtonProps) {
+  const styles = [
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950",
+    sizes[size],
+    variants[variant],
+    disabled ? "cursor-not-allowed opacity-50" : "",
+    className,
+  ].filter(Boolean).join(" ");
 
   if (href) {
-    return (
-      <a href={href} className={styles}>
-        {children}
-      </a>
-    );
+    if (disabled) {
+      return <span aria-disabled="true" className={styles}>{children}</span>;
+    }
+    return <Link href={href} className={styles}>{children}</Link>;
   }
 
   return (
-    <button
-      className={styles}
-      onClick={onClick}
-      disabled={disabled}
-    >
+    <button {...props} type={type} disabled={disabled} className={styles}>
       {children}
     </button>
   );
-};
-
-export { Button };
+}
