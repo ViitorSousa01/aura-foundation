@@ -1,25 +1,28 @@
-from fastapi.testclient import TestClient
+import asyncio
 
-from app import app
+import pytest
+from fastapi import HTTPException
+from pydantic import ValidationError
 
-client = TestClient(app)
+from routes.assistant import ChatRequest, assistant_info, chat_with_assistant
 
 
 def test_assistant_reports_unconfigured_state() -> None:
-    response = client.get("/assistant/")
+    response = asyncio.run(assistant_info())
 
-    assert response.status_code == 200
-    assert response.json()["status"] == "not_configured"
+    assert response["status"] == "not_configured"
 
 
 def test_chat_does_not_return_a_simulated_ai_answer() -> None:
-    response = client.post("/assistant/chat", json={"prompt": "Olá"})
+    request = ChatRequest(prompt="Olá")
 
-    assert response.status_code == 503
-    assert "provedor de IA" in response.json()["detail"]
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(chat_with_assistant(request))
+
+    assert error.value.status_code == 503
+    assert "provedor de IA" in error.value.detail
 
 
-def test_chat_rejects_empty_prompt() -> None:
-    response = client.post("/assistant/chat", json={"prompt": " "})
-
-    assert response.status_code == 422
+def test_chat_rejects_blank_prompt() -> None:
+    with pytest.raises(ValidationError):
+        ChatRequest(prompt=" ")

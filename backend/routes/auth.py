@@ -1,15 +1,21 @@
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from fastapi import APIRouter, HTTPException, status
+from pydantic import BaseModel, Field
 
 router = APIRouter()
 
+
 class LoginRequest(BaseModel):
-    username: str
-    password: str
+    username: str = Field(min_length=3, max_length=80)
+    password: str = Field(min_length=8, max_length=256)
+
 
 @router.post("/login")
-async def login(data: LoginRequest):
-    # Autenticação simples, substitua pela lógica real
-    if data.username == "admin" and data.password == "password":
-        return {"token": "fake-jwt-token"}
-    raise HTTPException(status_code=401, detail="Invalid credentials")
+async def login(_: LoginRequest) -> None:
+    raise HTTPException(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        detail=(
+            "Autenticação ainda não está configurada. "
+            "O serviço será habilitado após a implementação de armazenamento "
+            "persistente de usuários e gerenciamento seguro de sessões."
+        ),
+    )
