@@ -1,33 +1,20 @@
-'use client';
-
-import { Button } from '@/ui/button';
+import Link from "next/link";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="bg-gradient-to-r from-primary-dark to-secondary-dark text-white py-20">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center">
-          <div className="md:w-1/2 mb-10 md:mb-0 text-center md:text-left">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
-              Transforme sua empresa com soluções de TI personalizadas
-            </h1>
-            <p className="text-xl mb-6">
-              Consultoria, desenvolvimento de sites, análise de dados e segurança da informação para levar seu negócio ao próximo nível.
-            </p>
-            <div className="flex justify-center md:justify-start space-x-4">
-              <Button variant="secondary">
-                Saiba Mais Sobre Nossos Serviços
-              </Button>
-              <Button variant="outline">
-                Fale Conosco 
-              </Button>
-            </div>
-          </div>
-          <div className="md:w-1/2">
-            {/* Substituímos a imagem por um fundo gradiente */}
-            <div className="w-full h-auto bg-cover bg-center bg-no-repeat"
-                 style={{ backgroundImage: '' }}></div>
-          </div>
+    <section className="hero-shell relative overflow-hidden py-24">
+      <div className="container-shell relative">
+        <span className="section-kicker">Aura Soluções · Tecnologia com propósito</span>
+        <h1 className="mt-6 max-w-4xl text-5xl font-semibold tracking-tight text-white sm:text-6xl">
+          Tecnologia que simplifica. <span className="text-gradient">Soluções que evoluem.</span>
+        </h1>
+        <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300">
+          Estratégia, desenvolvimento web e segurança digital conectados a necessidades reais.
+        </p>
+        <div className="mt-9 flex flex-wrap gap-4">
+          <Link href="#servicos" className="button-primary">Explorar soluções <ArrowRight size={17} /></Link>
+          <span className="inline-flex items-center gap-2 text-sm text-slate-400"><ShieldCheck size={17} /> Segurança desde o início</span>
         </div>
       </div>
     </section>
