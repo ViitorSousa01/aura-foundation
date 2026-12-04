@@ -1,21 +1,25 @@
-import '../styles/globals.css';  // Ajustado para o caminho correto, considerando que o arquivo está na pasta 'styles'
-import { Inter, Hepta_Slab } from 'next/font/google';
-import Header from '../components/Header';  // Usando alias configurado
-import Footer from '../components/Footer';  // Usando alias configurado
+import type { Metadata } from "next";
+import "../styles/globals.css";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const heptaSlab = Hepta_Slab({ subsets: ['latin'], variable: '--font-hepta-slab' });
-
-export const metadata = {
-  title: 'Aura Soluções - Consultoria em TI, Desenvolvimento Web e Segurança',
+export const metadata: Metadata = {
+  title: {
+    default: "Aura Soluções | Tecnologia com propósito",
+    template: "%s | Aura Soluções",
+  },
   description:
-    'Consultoria, desenvolvimento de sites, análise de dados e segurança da informação para transformar sua empresa com soluções de TI personalizadas.',
-  robots: 'index, follow', // Certifique-se de que os motores de busca possam indexar suas páginas
+    "A Aura Soluções conecta estratégia e tecnologia para criar experiências digitais úteis, seguras e preparadas para crescer.",
+  applicationName: "Aura Soluções",
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${heptaSlab.variable}`}>
+    <html lang="pt-BR">
       <body>
         <Header />
         <main>{children}</main>

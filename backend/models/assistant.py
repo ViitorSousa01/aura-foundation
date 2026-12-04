@@ -1,5 +1,8 @@
+from typing import Literal
+
 from pydantic import BaseModel
 
-class AssistantResponse(BaseModel):
-    response: str
-    confidence: float
+
+class AssistantStatus(BaseModel):
+    status: Literal["not_configured"]
+    message: str

@@ -1,187 +1,122 @@
-# ⚡ Aura Soluções — Consultoria em TI, Desenvolvimento Web e Segurança
+# Aura Soluções
 
-O **Aura Soluções** é um projeto fullstack que une tecnologias modernas como **Next.js** e **Python/Flask** para oferecer soluções robustas em consultoria de TI, desenvolvimento web, segurança da informação e automações inteligentes.
+Plataforma web em evolução para apresentar soluções de tecnologia e servir como base para futuras ferramentas digitais.
 
----
+## Estado atual
 
-## 🧠 Visão Geral
+- **Frontend:** Next.js 15, React 18, TypeScript e Tailwind CSS.
+- **Backend:** FastAPI e Pydantic.
+- **Testes:** ESLint, TypeScript, build de produção e pytest via GitHub Actions.
+- **Segurança:** sem credenciais administrativas padrão, sem tokens fictícios e sem respostas de IA simuladas.
 
-Este repositório combina backend em Python com frontend em Next.js, criando uma fundação sólida para aplicações modernas. O frontend segue as melhores práticas com App Router, componentes desacoplados e Tailwind. O backend é modular, pronto para escalabilidade, com autenticação, serviços de IA e testes automatizados.
+A autenticação e o assistente de IA permanecem desabilitados até que sejam configurados armazenamento persistente, gerenciamento de sessão e um provedor de IA apropriado. Essa limitação é intencional: a aplicação não deve apresentar funcionalidades fictícias como se estivessem prontas.
 
----
+## Estrutura principal
 
-## 🗂️ Estrutura do Projeto
-
-```
-aura/
+~~~text
+.
 ├── backend/
-│   ├── models/              # Modelos de dados (ex: user, assistant)
-│   │   ├── __init__.py
-│   │   ├── assistant.py
-│   │   └── user.py
-│   ├── routes/              # Rotas da API Flask
-│   │   ├── __init__.py
-│   │   ├── assistant.py
-│   │   └── auth.py
-│   ├── service/             # Lógicas de negócio (ex: IA, Auth)
-│   │   ├── __init__.py
-│   │   ├── assistant_ml.py
-│   │   └── auth_service.py
-│   ├── test/                # Testes automatizados
-│   │   ├── test_assistant.py
-│   │   └── test_auth.py
-│   ├── app.py               # Entry point do backend
-│   ├── Dockerfile
+│   ├── models/
+│   ├── routes/
+│   ├── service/
+│   ├── test/
+│   ├── app.py
 │   └── requirements.txt
-│
-├── frontend/
-│   ├── .github/workflows/   # CI para manutenção
-│   │   └── frontend-maintenance.yml
-│   ├── .husky/              # Pré-commit hooks
-│   ├── config/              # Configurações gerais
-│   │   ├── .eslintrc.js
-│   │   └── next.config.js
-│   ├── script/              # Scripts utilitários
-│   │   └── maintenance.ts
-│   ├── src/
-│   │   ├── app/             # App Router com rotas
-│   │   │   ├── sobre/
-│   │   │   │   ├── layout.tsx
-│   │   │   │   └── page.tsx
-│   │   │   ├── servicos/
-│   │   │   │   └── page.tsx
-│   │   │   ├── contato/
-│   │   │   │   └── page.tsx
-│   │   │   └── page.tsx
-│   │   ├── components/
-│   │   │   ├── ui/
-│   │   │   │   └── theme-provider.tsx
-│   │   ├── hooks/
-│   │   │   ├── use-mobile.tsx
-│   │   │   └── use-toast.ts
-│   │   ├── lib/
-│   │   │   └── utils.ts
-│   │   ├── public/
-│   │   │   ├── placeholder-logo.svg
-│   │   │   ├── placeholder-user.jpg
-│   │   │   └── placeholder.svg
-│   │   ├── styles/
-│   │   │   └── globals.css
-│   │   └── types/
-│   │       └── index.d.ts
-│   ├── .env
-│   ├── Dockerfile
-│   ├── package.json
-│   ├── tsconfig.json
-│   ├── tailwind.config.js
-│   └── yarn.lock
-│
-├── .gitignore
-├── README.md
-└── LICENSE
-```
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── styles/
+│   └── ui/
+├── .github/workflows/
+├── package.json
+└── README.md
+~~~
 
----
+## Requisitos
 
-## 🚀 Tecnologias Utilizadas
+- Node.js 22 ou superior.
+- npm.
+- Python 3.12 ou superior para o backend.
 
-### 🔹 Frontend
-- **Next.js 15+ (App Router)**
-- **Tailwind CSS**
-- **TypeScript**
-- **shadcn/ui**
-- ESLint + Prettier + Husky
+## Configuração local
 
-### 🔹 Backend
-- **Python 3.11+**
-- **Flask**
-- **Modularização com Blueprints**
-- **Testes com `pytest`**
-- **Docker Ready**
+Copie o arquivo de exemplo para o arquivo local de ambiente:
 
----
+**Linux/macOS**
+~~~bash
+cp .env.example .env
+~~~
 
-## ⚙️ Instalação
+**Windows PowerShell**
+~~~powershell
+Copy-Item .env.example .env
+~~~
 
-### 🔧 Clone o projeto
-```bash
-git clone https://github.com/ViitorSousa01/aura-foundation.git
-cd aura-foundation
-```
+Ajuste NEXT_PUBLIC_API_URL e CORS_ORIGINS conforme os endereços usados no seu ambiente. Não coloque senhas, tokens ou outras credenciais nesse arquivo de exemplo.
 
-### 📦 Frontend
-```bash
-cd frontend
+## Executar o frontend
+
+Na raiz do repositório:
+
+~~~bash
 npm install
 npm run dev
-```
+~~~
 
-### 🧪 Backend
-```bash
+A aplicação ficará disponível em http://localhost:3000.
+
+Comandos de qualidade:
+
+~~~bash
+npm run lint
+npm run type-check
+npm run build
+~~~
+
+## Executar o backend
+
+~~~bash
 cd backend
+python -m venv .venv
+~~~
+
+Ative o ambiente virtual e instale as dependências:
+
+**Linux/macOS**
+~~~bash
+source .venv/bin/activate
 pip install -r requirements.txt
-python app.py
-```
+~~~
 
-Acesse:
-- http://localhost:3000 (Frontend)
-- http://localhost:5000 (Backend)
+**Windows PowerShell**
+~~~powershell
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+~~~
 
----
+Inicie a API:
 
-## 🐳 Rodando com Docker
+~~~bash
+uvicorn app:app --reload
+~~~
 
-### 🔸 Backend
-```bash
-cd backend
-docker build -t aura-backend .
-docker run -p 5000:5000 aura-backend
-```
+A API ficará disponível em http://localhost:8000. A documentação interativa fica em /docs e o endpoint de saúde em /health.
 
-### 🔸 Frontend
-```bash
-cd frontend
-docker build -t aura-frontend .
-docker run -p 3000:3000 aura-frontend
-```
+Execute os testes dentro de backend/:
 
----
+~~~bash
+python -m pytest -q
+~~~
 
-## 🛠️ Script de Manutenção Automatizada
+## Configurações pendentes antes de produção
 
-Executa tarefas como análise de inconsistências e limpeza de arquivos desnecessários no frontend.
+1. Definir os canais oficiais de contato e informações comerciais.
+2. Definir persistência de dados e política de retenção.
+3. Implementar autenticação e sessões com gestão segura de segredos.
+4. Escolher e configurar um provedor de IA, se necessário.
+5. Configurar domínio, hospedagem, monitoramento, backups e gestão de incidentes.
+6. Revisar a política de privacidade e os termos conforme os dados e serviços efetivamente utilizados.
 
-### Como usar:
-```bash
-cd frontend
-npm install ts-node axios child_process crypto fs path os
-npm run maintenance
-```
+## Desenvolvimento
 
----
-
-## 🤝 Contribuindo
-
-Contribuições são bem-vindas!
-
-1. Faça um fork
-2. Crie uma branch (`git checkout -b minha-feature`)
-3. Commit suas alterações (`git commit -m 'feat: algo novo'`)
-4. Push na sua branch (`git push origin minha-feature`)
-5. Abra um Pull Request
-
----
-
-## 📬 Contato
-
-- **Email**: [vitorrdr93@gmail.com](mailto:vitorrdr93@gmail.com)  
-- **GitHub**: [@ViitorSousa01](https://github.com/ViitorSousa01)
-
----
-
-## 📄 Licença
-
-Distribuído sob a **Licença XYZ**. Consulte o arquivo [`LICENSE`](./LICENSE) para mais detalhes.
-
----
-
+As alterações estruturais estão sendo preparadas na branch rebuild/aura-platform. A branch main permanece separada até a revisão e validação das mudanças.

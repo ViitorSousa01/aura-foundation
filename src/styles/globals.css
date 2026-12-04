@@ -1,37 +1,94 @@
-/* Tailwind CSS */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Variáveis de cores */
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  color-scheme: dark;
+  --background: #070b14;
+  --foreground: #f8fafc;
 }
 
-/* Estilo global */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+a { color: inherit; text-decoration: none; }
+::selection { background: rgba(103, 232, 249, .28); color: white; }
 
-@layer base {
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading;
-  }
+.container-shell { width: min(100% - 3rem, 1160px); margin-inline: auto; }
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  background: rgba(7,11,20,.82);
+  backdrop-filter: blur(18px);
 }
-
-@layer components {
-  .btn-primary {
-    @apply bg-primary text-white font-semibold py-2 px-4 rounded-md hover:bg-primary-dark transition-colors duration-300;
-  }
-  .btn-secondary {
-    @apply bg-secondary text-white font-semibold py-2 px-4 rounded-md hover:bg-secondary-dark transition-colors duration-300;
-  }
+.brand-mark {
+  display: grid; height: 38px; width: 38px; place-items: center;
+  border: 1px solid rgba(103,232,249,.25); border-radius: 12px;
+  background: rgba(103,232,249,.1); color: #a5f3fc;
+}
+.hero-shell { background: radial-gradient(ellipse at 80% 20%, rgba(8,145,178,.18), transparent 40%), #070b14; }
+.hero-grid {
+  opacity: .22;
+  background-image: linear-gradient(rgba(148,163,184,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+.glow-orb { background: radial-gradient(circle, rgba(34,211,238,.24), rgba(99,102,241,.12) 42%, transparent 70%); }
+.eyebrow, .section-kicker {
+  display: inline-flex; align-items: center; gap: .55rem;
+  color: #a5f3fc; font-size: .75rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+.text-gradient {
+  background: linear-gradient(100deg, #a5f3fc 5%, #67e8f9 48%, #c4b5fd 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.button-primary, .button-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  border-radius: 999px; padding: .9rem 1.35rem; font-size: .875rem; font-weight: 700;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+.button-primary { background: #a5f3fc; color: #082f49; }
+.button-primary:hover { transform: translateY(-2px); background: #cffafe; }
+.button-secondary { border: 1px solid rgba(255,255,255,.18); color: #e2e8f0; }
+.button-secondary:hover { transform: translateY(-2px); border-color: rgba(165,243,252,.5); background: rgba(255,255,255,.06); }
+.section-shell { padding-block: 6rem; }
+.section-heading { max-width: 680px; }
+.section-heading h2 {
+  margin-top: 1rem; color: white; font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 650; letter-spacing: -.04em; line-height: 1.12;
+}
+.section-heading p { margin-top: 1.2rem; color: #94a3b8; font-size: 1.05rem; line-height: 1.8; }
+.service-card {
+  border: 1px solid rgba(148,163,184,.14); border-radius: 1.4rem;
+  background: linear-gradient(145deg, rgba(15,23,42,.92), rgba(15,23,42,.5));
+  padding: 2rem; transition: transform .25s ease, border-color .25s ease;
+}
+.service-card:hover { transform: translateY(-4px); border-color: rgba(103,232,249,.35); }
+.icon-tile {
+  display: grid; height: 48px; width: 48px; place-items: center;
+  border: 1px solid rgba(103,232,249,.2); border-radius: 14px;
+  background: rgba(103,232,249,.08); color: #a5f3fc;
+}
+.contact-panel {
+  position: relative; overflow: hidden; border: 1px solid rgba(103,232,249,.2);
+  border-radius: 2rem; padding: clamp(2rem, 6vw, 4rem);
+  background: radial-gradient(ellipse at 100% 0%, rgba(8,145,178,.24), transparent 50%), linear-gradient(135deg, #102033, #111827 65%);
+}
+@media (max-width: 640px) {
+  .container-shell { width: min(100% - 2rem, 1160px); }
+  .site-header .container-shell { gap: .5rem; }
+  .site-header nav { gap: .9rem; }
+  .site-header nav a { font-size: .78rem; }
+  .section-shell { padding-block: 4.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

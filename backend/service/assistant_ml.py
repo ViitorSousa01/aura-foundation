@@ -1,7 +1,13 @@
+"""Placeholder for a future AI provider integration.
+
+The project deliberately does not fabricate model responses. Configure a
+provider, credentials, timeout policy and data-handling rules before enabling it.
+"""
+
+
 def generate_response(prompt: str) -> dict:
-    # Simulação de uma resposta gerada pela IA
-    response = {
-        "response": f"Simulated response to '{prompt}'",
-        "confidence": 0.95
-    }
-    return response
+    if not prompt.strip():
+        raise ValueError("O prompt não pode ser vazio.")
+    raise NotImplementedError(
+        "Nenhum provedor de IA está configurado para a Aura Soluções."
+    )
